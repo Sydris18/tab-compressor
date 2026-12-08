@@ -2,6 +2,8 @@
 
 Extension Chrome (Manifest V3) qui compresse l'audio d'un onglet : les dialogues remontent, les explosions et jumpscares sont domptés.
 
+*Chrome extension that compresses a tab's audio: dialogue comes up, explosions and jumpscares are tamed.* → **[English installation](#installation-english)**
+
 <p align="center">
   <img src="docs/popup.png" width="320" alt="Aperçu de la popup Tab Compressor : potards, presets et vu-mètres">
 </p>
@@ -12,7 +14,7 @@ Films et séries en streaming ont souvent une dynamique énorme : on monte le so
 puis la première explosion fait sursauter tout le monde. Tab Compressor réduit les sons forts et remonte les faibles,
 en direct, dans l'onglet : un seul réglage de volume suffit pour tout le film.
 
-![Sans compression, les dialogues sont inaudibles et les explosions trop fortes ; avec Tab Compressor, tout reste dans une zone d'écoute confortable](docs/probleme.png)
+![Sans compression, les dialogues sont inaudibles et les explosions trop fortes ; avec Tab Compressor, tout reste dans une zone d'écoute confortable](docs/problem.png)
 
 ## Installation
 
@@ -29,6 +31,26 @@ en direct, dans l'onglet : un seul réglage de volume suffit pour tout le film.
 
 **Mise à jour** : remplacer le contenu du dossier par la nouvelle version (ou `git pull`),
 puis cliquer sur ↻ sur la carte de l'extension dans `chrome://extensions`.
+
+## Installation (English)
+
+1. **Download the extension**: on this page, green **Code** button → **Download ZIP**
+   (or directly [tab-compressor-main.zip](https://github.com/Sydris18/tab-compressor/archive/refs/heads/main.zip)),
+   then extract the zip. You get a `tab-compressor-main` folder.
+   With git: `git clone https://github.com/Sydris18/tab-compressor.git`
+2. Move this folder to a permanent location (e.g. Documents): Chrome loads the extension
+   from this folder, so if it is deleted or moved, the extension disappears.
+3. Open `chrome://extensions`
+4. Turn on **Developer mode** (top right)
+5. Click **Load unpacked** → select the folder that contains `manifest.json`
+6. Pin the icon (puzzle piece → pin)
+
+**Usage**: on the movie or series tab, click the icon, then the **⏻** button. The "ON" badge shows the tab is processed.
+Presets: LÉGER (light), FILM (default), NUIT (night, for low volume).
+Knobs: **drag up / down**, **mouse wheel** or **arrow keys**; **Shift** for fine tuning, **double-click** to reset.
+
+**Update**: replace the folder content with the new version (or `git pull`),
+then click ↻ on the extension card in `chrome://extensions`.
 
 ## Utilisation
 
