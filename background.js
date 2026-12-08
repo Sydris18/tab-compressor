@@ -27,7 +27,10 @@ async function setTabActive(tabId, active) {
   active ? tabs.add(tabId) : tabs.delete(tabId);
   await chrome.storage.session.set({ activeTabs: [...tabs] });
   chrome.action.setBadgeText({ tabId, text: active ? 'ON' : '' }).catch(() => {});
-  if (active) chrome.action.setBadgeBackgroundColor({ tabId, color: '#2f9e44' }).catch(() => {});
+  if (active) {
+    chrome.action.setBadgeBackgroundColor({ tabId, color: '#f0a830' }).catch(() => {});
+    chrome.action.setBadgeTextColor?.({ tabId, color: '#16171a' }).catch(() => {});
+  }
   return tabs.size;
 }
 

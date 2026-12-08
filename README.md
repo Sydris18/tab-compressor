@@ -20,7 +20,10 @@ puis cliquer sur ↻ sur la carte de l'extension dans `chrome://extensions`.
 
 ## Utilisation
 
-Sur l'onglet du stream, cliquer l'icône → **OFF/ON**. Le badge « ON » indique un onglet traité.
+Sur l'onglet du stream, cliquer l'icône → bouton **⏻**. Le badge « ON » indique un onglet traité.
+
+Les réglages se font avec des potards, comme sur une console : **glisser vers le haut / le bas**,
+**molette**, **flèches du clavier** ; **Maj** pour un réglage fin, **double-clic** pour revenir à la valeur par défaut.
 
 - **Presets** : Léger (musique, légère correction), Film (défaut), Nuit (très écrasé, volume bas la nuit)
 - **Seuil / Ratio** : à partir de quel niveau et à quel point le son fort est réduit

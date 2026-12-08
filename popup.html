@@ -5,78 +5,116 @@
 <title>Tab Compressor</title>
 <style>
   :root {
-    --bg: #fff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de;
-    --accent: #2f9e44; --accent-fg: #fff; --warn: #e8590c; --track: #eaeef2;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1f24; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d;
-      --accent: #40c057; --accent-fg: #0d1117; --warn: #ff922b; --track: #2d333b;
-    }
+    --bg: #16171a; --panel: #1d1f23; --well: #24262b; --edge: #34363b; --edge-hi: #44474e;
+    --fg: #e8e6e1; --muted: #8a8780; --amber: #f0a830; --amber-dim: #6b4d1a; --red: #e05a2b; --off: #2a2c31;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; width: 300px; padding: 14px; background: var(--bg); color: var(--fg);
-    font: 13px/1.4 system-ui, sans-serif;
+    margin: 0; width: 320px; padding: 14px 16px 12px; background: var(--bg); color: var(--fg);
+    font: 12px/1.4 system-ui, sans-serif; user-select: none;
   }
-  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  h1 { font-size: 15px; margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, .knob svg:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+  header img { display: block; }
+  .brand { flex: 1; }
+  .brand b { display: block; font: 500 11px var(--mono); letter-spacing: .16em; color: var(--amber); }
+  .brand small { color: var(--muted); font-size: 11px; }
   #toggle {
-    border: 1px solid var(--line); background: var(--track); color: var(--fg);
-    padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer;
+    width: 38px; height: 38px; border-radius: 50%; background: var(--panel);
+    border: 2px solid var(--edge-hi); color: var(--muted); display: grid; place-items: center; padding: 0;
+    transition: color .15s, border-color .15s, box-shadow .15s;
   }
-  #toggle.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-  #toggle:disabled { opacity: .5; cursor: default; }
-  .presets { display: flex; gap: 6px; margin-bottom: 12px; }
+  #toggle svg { width: 18px; height: 18px; }
+  #toggle.on { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 10px rgba(240, 168, 48, .35); }
+  #toggle:disabled { opacity: .4; cursor: default; }
+
+  .presets { display: flex; gap: 6px; margin-bottom: 14px; }
   .presets button {
-    flex: 1; border: 1px solid var(--line); background: transparent; color: var(--fg);
-    padding: 5px 0; border-radius: 6px; cursor: pointer;
+    flex: 1; padding: 6px 0; background: transparent; border: 1px solid var(--edge); border-radius: 4px;
+    color: var(--muted); font: 500 11px var(--mono); letter-spacing: .1em;
   }
-  .presets button.sel { border-color: var(--accent); color: var(--accent); font-weight: 600; }
-  .row { margin-bottom: 8px; }
-  .row label { display: flex; justify-content: space-between; color: var(--muted); }
-  .row label span:last-child { color: var(--fg); font-variant-numeric: tabular-nums; }
-  input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
-  .check { display: flex; align-items: center; gap: 6px; margin: 4px 0 10px; }
-  .meter { margin-top: 6px; }
-  .meter .bar { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
-  .meter .fill { height: 100%; width: 0; background: var(--accent); transition: width .1s; }
-  .meter .fill.limit { background: var(--warn); }
-  .meter small { color: var(--muted); display: flex; justify-content: space-between; margin-top: 2px; }
-  details summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
-  #error { color: var(--warn); margin-top: 8px; display: none; }
+  .presets button:hover { border-color: var(--edge-hi); color: var(--fg); }
+  .presets button.sel { border-color: var(--amber); color: var(--amber); }
+
+  .rack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 12px 4px 10px;
+    background: var(--panel); border: 1px solid var(--edge); border-radius: 8px; }
+  .rack.small { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+  .knob { text-align: center; }
+  .knob svg { display: block; margin: 0 auto; cursor: ns-resize; touch-action: none; border-radius: 50%; }
+  .knob .name { color: var(--muted); font: 500 10px var(--mono); letter-spacing: .1em; margin-top: 4px; }
+  .knob .val { font: 12px var(--mono); color: var(--fg); }
+  .knob.adjusting .val { color: var(--amber); }
+
+  .row { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; }
+  .led-btn {
+    display: flex; align-items: center; gap: 7px; background: transparent; border: 1px solid var(--edge);
+    border-radius: 4px; padding: 5px 9px; color: var(--muted); font: 500 10px var(--mono); letter-spacing: .1em;
+  }
+  .led-btn:hover { border-color: var(--edge-hi); color: var(--fg); }
+  .led-btn i { width: 7px; height: 7px; border-radius: 50%; background: var(--off); }
+  .led-btn.on { color: var(--fg); }
+  .led-btn.on i { background: var(--red); box-shadow: 0 0 6px var(--red); }
+  #adv-toggle.on i { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+  .row .grow { flex: 1; }
+
+  .meters { margin-top: 12px; display: grid; gap: 8px; }
+  .meter .head { display: flex; justify-content: space-between; font: 10px var(--mono); letter-spacing: .1em; color: var(--muted); margin-bottom: 3px; }
+  .meter .head span:last-child { color: var(--fg); }
+  .leds { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
+  .leds i { height: 7px; background: var(--off); border-radius: 1px; }
+  .leds i.lit { background: var(--amber); }
+  .leds i.lit.hot { background: var(--red); }
+
+  #error { color: var(--red); margin-top: 10px; display: none; }
+  footer { margin-top: 12px; display: flex; justify-content: space-between; color: #5c5a55; font-size: 10px; letter-spacing: .05em; }
+  footer span { color: var(--muted); }
 </style>
 </head>
 <body>
   <header>
-    <h1>Tab Compressor</h1>
-    <button id="toggle">OFF</button>
+    <img src="icons/icon.svg" width="30" height="30" alt="">
+    <div class="brand">
+      <b>TAB·COMP</b>
+      <small id="state">Inactif sur cet onglet</small>
+    </div>
+    <button id="toggle" title="Activer / désactiver sur cet onglet" aria-label="Activer / désactiver">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M12 3v8"/><path d="M6.3 6.8a8 8 0 1 0 11.4 0"/>
+      </svg>
+    </button>
   </header>
 
   <div class="presets">
-    <button data-preset="leger">Léger</button>
-    <button data-preset="film">Film</button>
-    <button data-preset="nuit">Nuit</button>
+    <button data-preset="leger">LÉGER</button>
+    <button data-preset="film">FILM</button>
+    <button data-preset="nuit">NUIT</button>
   </div>
 
-  <div id="main-sliders"></div>
-  <label class="check"><input type="checkbox" id="limiter"> Limiteur anti-pics</label>
+  <div class="rack" id="main-knobs"></div>
 
-  <details>
-    <summary>Réglages avancés</summary>
-    <div id="adv-sliders"></div>
-  </details>
-
-  <div class="meter">
-    <div class="bar"><div class="fill" id="gr"></div></div>
-    <small><span>Compression</span><span id="gr-val">0 dB</span></small>
+  <div class="row">
+    <button class="led-btn" id="limiter" title="Plafond dur à -1 dBFS"><i></i>LIMITEUR</button>
+    <span class="grow"></span>
+    <button class="led-btn" id="adv-toggle"><i></i>AVANCÉ</button>
   </div>
-  <div class="meter">
-    <div class="bar"><div class="fill limit" id="lim"></div></div>
-    <small><span>Limiteur</span><span id="lim-val">0 dB</span></small>
+  <div class="rack small" id="adv-knobs" hidden></div>
+
+  <div class="meters">
+    <div class="meter">
+      <div class="head"><span>COMPRESSION</span><span id="gr-val">0.0 dB</span></div>
+      <div class="leds" id="gr"></div>
+    </div>
+    <div class="meter">
+      <div class="head"><span>LIMITEUR</span><span id="lim-val">0.0 dB</span></div>
+      <div class="leds" id="lim"></div>
+    </div>
   </div>
 
   <div id="error"></div>
+  <footer><div>Glisser ↕ · molette · double-clic = défaut</div><div>By <span>Sydris</span></div></footer>
   <script src="popup.js"></script>
 </body>
 </html>
