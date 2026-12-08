@@ -4,10 +4,19 @@ Extension Chrome (Manifest V3) qui compresse l'audio d'un onglet : les dialogues
 
 ## Installation
 
-1. Ouvrir `chrome://extensions`
-2. Activer le **Mode développeur** (en haut à droite)
-3. **Charger l'extension non empaquetée** → choisir ce dossier `tab-compressor`
-4. Épingler l'icône (pièce de puzzle → épingle)
+1. **Télécharger l'extension** : sur cette page, bouton vert **Code** → **Download ZIP**
+   (ou directement [tab-compressor-main.zip](https://github.com/Sydris18/tab-compressor/archive/refs/heads/main.zip)),
+   puis décompresser le zip. On obtient un dossier `tab-compressor-main`.
+   Avec git : `git clone https://github.com/Sydris18/tab-compressor.git`
+2. Ranger ce dossier à un endroit définitif (par exemple dans Documents) : Chrome charge l'extension
+   depuis ce dossier, s'il est supprimé ou déplacé l'extension disparaît.
+3. Ouvrir `chrome://extensions`
+4. Activer le **Mode développeur** (en haut à droite)
+5. **Charger l'extension non empaquetée** → choisir le dossier qui contient `manifest.json`
+6. Épingler l'icône (pièce de puzzle → épingle)
+
+**Mise à jour** : remplacer le contenu du dossier par la nouvelle version (ou `git pull`),
+puis cliquer sur ↻ sur la carte de l'extension dans `chrome://extensions`.
 
 ## Utilisation
 
@@ -41,3 +50,7 @@ Capturer un onglet coupe son son d'origine ; c'est la chaîne qui le rejoue (d'o
 - Les pages internes (`chrome://`, Web Store) ne sont pas capturables.
 - Recharger l'extension coupe les captures en cours : réactiver sur l'onglet.
 - Latence ajoutée de quelques ms, en principe imperceptible.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Sydris
