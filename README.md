@@ -2,6 +2,18 @@
 
 Extension Chrome (Manifest V3) qui compresse l'audio d'un onglet : les dialogues remontent, les explosions et jumpscares sont domptés.
 
+<p align="center">
+  <img src="docs/popup.png" width="320" alt="Aperçu de la popup Tab Compressor : potards, presets et vu-mètres">
+</p>
+
+## Le problème
+
+Films et séries en streaming ont souvent une dynamique énorme : on monte le son pour comprendre les dialogues,
+puis la première explosion fait sursauter tout le monde. Tab Compressor réduit les sons forts et remonte les faibles,
+en direct, dans l'onglet : un seul réglage de volume suffit pour tout le film.
+
+![Sans compression, les dialogues sont inaudibles et les explosions trop fortes ; avec Tab Compressor, tout reste dans une zone d'écoute confortable](docs/probleme.png)
+
 ## Installation
 
 1. **Télécharger l'extension** : sur cette page, bouton vert **Code** → **Download ZIP**
