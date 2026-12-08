@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Compressor",
+  "version": "1.0.0",
+  "description": "Compresse l'audio d'un onglet : dialogues audibles, explosions domptées.",
+  "permissions": ["tabCapture", "offscreen", "storage", "activeTab"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["fullscreen.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tab Compressor"
+  },
+  "minimum_chrome_version": "116"
+}

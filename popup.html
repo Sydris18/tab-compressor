@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Tab Compressor</title>
+<style>
+  :root {
+    --bg: #fff; --fg: #1f2328; --muted: #656d76; --line: #d0d7de;
+    --accent: #2f9e44; --accent-fg: #fff; --warn: #e8590c; --track: #eaeef2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1f24; --fg: #e6edf3; --muted: #8d96a0; --line: #30363d;
+      --accent: #40c057; --accent-fg: #0d1117; --warn: #ff922b; --track: #2d333b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 300px; padding: 14px; background: var(--bg); color: var(--fg);
+    font: 13px/1.4 system-ui, sans-serif;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  h1 { font-size: 15px; margin: 0; }
+  #toggle {
+    border: 1px solid var(--line); background: var(--track); color: var(--fg);
+    padding: 6px 14px; border-radius: 999px; font-weight: 600; cursor: pointer;
+  }
+  #toggle.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  #toggle:disabled { opacity: .5; cursor: default; }
+  .presets { display: flex; gap: 6px; margin-bottom: 12px; }
+  .presets button {
+    flex: 1; border: 1px solid var(--line); background: transparent; color: var(--fg);
+    padding: 5px 0; border-radius: 6px; cursor: pointer;
+  }
+  .presets button.sel { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .row { margin-bottom: 8px; }
+  .row label { display: flex; justify-content: space-between; color: var(--muted); }
+  .row label span:last-child { color: var(--fg); font-variant-numeric: tabular-nums; }
+  input[type=range] { width: 100%; margin: 2px 0 0; accent-color: var(--accent); }
+  .check { display: flex; align-items: center; gap: 6px; margin: 4px 0 10px; }
+  .meter { margin-top: 6px; }
+  .meter .bar { height: 6px; background: var(--track); border-radius: 3px; overflow: hidden; }
+  .meter .fill { height: 100%; width: 0; background: var(--accent); transition: width .1s; }
+  .meter .fill.limit { background: var(--warn); }
+  .meter small { color: var(--muted); display: flex; justify-content: space-between; margin-top: 2px; }
+  details summary { cursor: pointer; color: var(--muted); margin-bottom: 8px; }
+  #error { color: var(--warn); margin-top: 8px; display: none; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Tab Compressor</h1>
+    <button id="toggle">OFF</button>
+  </header>
+
+  <div class="presets">
+    <button data-preset="leger">Léger</button>
+    <button data-preset="film">Film</button>
+    <button data-preset="nuit">Nuit</button>
+  </div>
+
+  <div id="main-sliders"></div>
+  <label class="check"><input type="checkbox" id="limiter"> Limiteur anti-pics</label>
+
+  <details>
+    <summary>Réglages avancés</summary>
+    <div id="adv-sliders"></div>
+  </details>
+
+  <div class="meter">
+    <div class="bar"><div class="fill" id="gr"></div></div>
+    <small><span>Compression</span><span id="gr-val">0 dB</span></small>
+  </div>
+  <div class="meter">
+    <div class="bar"><div class="fill limit" id="lim"></div></div>
+    <small><span>Limiteur</span><span id="lim-val">0 dB</span></small>
+  </div>
+
+  <div id="error"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
